@@ -11,3 +11,6 @@ cloudflare-env.d.ts
 *.tsbuildinfo
 .DS_Store
 evaluation/local-*
+
+# 발표 자료(대용량 바이너리, 공개 저장소에 올리지 않음)
+presentation-output/
