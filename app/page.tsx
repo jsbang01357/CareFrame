@@ -295,7 +295,7 @@ export default function Home() {
           <button className="primary large" disabled={!canStart || !consent.every(Boolean)} onClick={() => void start(true)}>음성으로 대화 시작 <span>↗</span></button>
           <button className="secondary large" disabled={!canStart || !consent.every(Boolean)} onClick={() => void start(false)}>글로 이야기하기</button>
           <p className="config-note">{health ? health.api_configured ? 'API 키 설정됨 · 모델 접근/음성 동작은 별도 확인 필요' : 'API 키 미설정 · 실제 대화는 서버 설정 후 이용 가능' : '앱 설정을 확인하고 있어요…'}</p>
-          <details className="development"><summary>개발용 고정 증례 살펴보기</summary><p>추출 API와 음성 없이 고정된 사실 후보로 상태·화면을 확인합니다. 실제 API 시험 결과가 아닙니다.</p><select value={caseId} onChange={e => setCaseId(e.target.value)}>{fixtures.map(c => <option key={c.id} value={c.id}>{c.id} · {c.label}</option>)}</select><button className="secondary" disabled={!canStart} onClick={() => void start(false, true)}>고정 증례 열기</button></details>
+          <details className="development"><summary>개발용 고정 증례 살펴보기</summary><p>추출 API와 음성 없이 고정된 사실 후보로 상태·화면을 확인합니다. 실제 API 시험 결과가 아닙니다.</p><select aria-label="개발용 고정 증례" value={caseId} onChange={e => setCaseId(e.target.value)}>{fixtures.map(c => <option key={c.id} value={c.id}>{c.id} · {c.label}</option>)}</select><button className="secondary" disabled={!canStart} onClick={() => void start(false, true)}>고정 증례 열기</button></details>
         </div>
       </section> : <>
         <div className="session-top"><div><span className="eyebrow">{showReport ? '의료진용 Pre-Visit Clinical Note' : '함께 정리하는 중'}</span><h1>{state.safety.latched ? '지금은 도움 요청이 먼저예요.' : showReport ? '환자 보고 내용을 확인해 주세요.' : '천천히 말씀해 주세요.'}</h1></div><button className="text-button" disabled={busy || ending} onClick={reset}>새 대화</button></div>
