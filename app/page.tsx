@@ -275,8 +275,9 @@ export default function Home() {
   const ended = state && ['review','finished','urgent_stop','out_of_scope'].includes(state.phase);
   const personaExpression = getPersonaExpression(state, next, busy, voiceStatus, personaMoment);
   return <>
-    <header className="site-header"><a className="brand" href="/" aria-label="CareFrame 시작"><span className="brand-logo-frame"><Image src="/logo.png" alt="" width={1536} height={1024} className="brand-logo" priority/></span><span className="brand-copy"><small>{personaName} · AI 건강 길잡이</small></span></a><span className="demo-tag">가상 증례 시연용</span></header>
-    <main>
+    <a className="j-skip" href="#main">본문으로 건너뛰기</a>
+    <header className="site-header"><a className="brand" href="/"><span className="brand-logo-frame"><Image src="/logo.png" alt="CareFrame 시작" width={1536} height={1024} className="brand-logo" priority/></span><span className="brand-copy"><small>{personaName} · AI 건강 길잡이</small></span></a><span className="demo-tag">가상 증례 시연용</span></header>
+    <main id="main" tabIndex={-1}>
       {!state ? <section className="landing">
         <div className="intro"><span className="eyebrow">TALK EASILY. SHARE CLEARLY.</span><h1>어디가 불편하세요?<br/><span>함께 정리해 볼게요.</span></h1><p className="intro-copy">말로 편하게 이야기하고,<br/>진료 때 전달할 내용을 차근차근 준비해요.</p><div className="persona-picker" role="group" aria-label="대화 캐릭터 선택"><span className="eyebrow">AI 길잡이 선택</span><div className="persona-choice-grid">{personaIds.map(option => <button key={option} type="button" className={`persona-choice${selectedPersona === option ? ' selected' : ''}`} aria-pressed={selectedPersona === option} onClick={() => setSelectedPersona(option)}><PersonaAvatar personaId={option} variant="intro"/><span className="persona-choice__copy"><strong>{personaNames[option]}</strong><small>AI 건강 길잡이</small></span><span className="persona-choice__check" aria-hidden="true">{selectedPersona === option ? '선택됨' : '선택'}</span></button>)}</div><p className="persona-picker-note">{personaNames[selectedPersona]}와 대화를 시작합니다.</p></div><div className="intro-points"><span>01 <strong>편하게 이야기</strong></span><span>02 <strong>원문으로 확인</strong></span><span>03 <strong>진료 준비 자료</strong></span></div></div>
         <div className="start-card">
