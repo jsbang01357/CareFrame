@@ -9,6 +9,15 @@
 
 # CareFrame 설계 작업
 
+## Next.js 보안 업데이트 · 2026-12-23
+- [x] `next` 16.4.0 → 16.5.3, `@opennextjs/cloudflare` 1.20.9 → 1.21.2, `wrangler` 4.149.0 → 4.177.0
+- [x] OpenNext에 정식 반영된 Next 16.4 manifest 임시 수정 제거
+- [x] 테스트·타입·Workers dry-run·로컬 workerd 화면/API 확인
+- [ ] 병합·배포 후 실제 도메인 확인
+
+결과: `npm audit`에서 `next` 항목이 모두 사라졌다(전체 critical 3 → 2, high 6 → 1). 남은 critical/high는 `vite`·`cross-spawn`·`zod`이며 이번 범위 밖이다. OpenNext 1.21.2는 `server/preview-props.json`을 직접 수집하므로 `scripts/build-cloudflare.mjs`의 문자열 치환을 제거했다.
+검증: 테스트 91/91, 타입 검사, dry-run 통과. 로컬 workerd에서 화면·health 200, 외부 Origin 403, 허용 Origin은 요청 형식 검사(400)까지 도달, 고정 증례 11턴과 의료진 화면, 모바일 폭을 확인했다. OpenAI 키 없이 실행했으므로 실제 추출·음성·요약 API는 확인하지 않았다.
+
 ## 현재 코드 재배포 · 2026-10-09
 - [x] 현재 작업 트리·배포 스크립트 및 검증 실패 원인 확인
 - [x] 승인된 임시 빌드 복사본 정리 및 성공 후 자동 정리 보완
